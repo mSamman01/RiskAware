@@ -2,6 +2,7 @@
 .env
 *.db
 *.pdf
+!docs/sample-report.pdf
 reports/
 
 # Python

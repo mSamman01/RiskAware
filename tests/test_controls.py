@@ -65,7 +65,7 @@ def demo_assessment():
 def test_demo_assessment_end_to_end(demo_assessment):
     by_id = {r["control_id"]: r for r in demo_assessment["results"]}
     assert set(by_id) == {"2-1-1-1", "2-2-1-2", "2-2-1-3", "2-3-1-1", "2-3-1-2", "2-3-1-4", "2-4-1-1",
-                          "2-4-1-3", "2-11-1-2", "2-12-1-3"}
+                          "2-4-1-2", "2-4-1-3", "2-11-1-2", "2-12-1-3"}
     assert not any(r["status"] == "ERROR" for r in by_id.values())
     assert by_id["2-2-1-2"]["status"] == "FAIL"                       # fahad + analyst
     assert {e["user"] for e in by_id["2-2-1-2"]["evidence"]} == {"fahad", "analyst"}
@@ -155,3 +155,11 @@ def test_unscored_cves_are_not_counted_as_low():
                      "vulnerability": {"id": "CVE-1", "severity": "-", "published_at": "2020-01-01T00:00:00Z"}}]
     r = Patching().run(Unscored(), Settings(demo_mode=True))
     assert "1 unscored" in r.summary and "0 low" in r.summary
+
+
+def test_firewall_control_uses_firewall_checks_only():
+    from riskaware.controls.firewall import FirewallReview
+    c = FirewallReview()
+    assert c.matches({"title": "Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)'."})
+    assert c.matches({"title": "Ensure ufw default deny firewall policy."})
+    assert not c.matches({"title": "Ensure 'Minimum password length' is set to '14'."})

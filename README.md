@@ -1,8 +1,13 @@
 # RiskAware: NCA Telework Compliance Checks on Wazuh
 
-RiskAware checks an organization against ten controls from Saudi Arabia's **NCA Telework Cybersecurity Controls (TCC-1:2021)**. It uses real security telemetry from a **Wazuh** SIEM, and for every control it reports whether the control is met and shows the evidence behind that result.
+[![tests](https://github.com/mSamman01/RiskAware/actions/workflows/tests.yml/badge.svg)](https://github.com/mSamman01/RiskAware/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+RiskAware checks an organization against eleven controls from Saudi Arabia's **NCA Telework Cybersecurity Controls (TCC-1:2021)**. It uses real security telemetry from a **Wazuh** SIEM, and for every control it reports whether the control is met and shows the evidence behind that result.
 
 ![Assessment page](docs/dashboard.png)
+
+**See an example output:** [sample PDF report](docs/sample-report.pdf) (generated from the bundled demo data).
 
 ## What it checks
 
@@ -15,6 +20,7 @@ RiskAware checks an organization against ten controls from Saudi Arabia's **NCA 
 | **2-3-1-2** | Review configuration and hardening at least yearly | SCA policy summary per agent: last scan date and overall CIS score | PASS / PARTIAL / FAIL |
 | **2-3-1-4** | Secure session management (lockout, timeout) | SCA checks on idle/inactivity limits, screen lock, RDP and SSH session timeouts | PASS / PARTIAL / FAIL |
 | **2-4-1-1** | Restrict network services and ports | Syscollector port inventory: risky services (SMB, RDP, Telnet, databases…) listening on a network address | PASS / FAIL |
+| **2-4-1-2** | Review firewall rules and configuration yearly | SCA firewall checks: Windows Defender Firewall profiles (state, inbound default, logging) and ufw on Linux | PASS / PARTIAL / FAIL |
 | **2-4-1-3** | Protection against DDoS attacks | Flood-related alerts as supporting evidence; the protection itself sits at the ISP/firewall, so this is **MANUAL** with an evidence checklist | MANUAL |
 | **2-11-1-2** | Monitor and analyse user behaviour | Brute force, non-existent users, account changes, sudo to root, logins outside business hours | PASS / PARTIAL / FAIL |
 | **2-12-1-3** | 24/7 monitoring of telework systems | Manager services running, agents actually reporting (last keep-alive), events in every hour | PASS / PARTIAL / FAIL |
@@ -40,6 +46,7 @@ RiskAware ──► one check per TCC control ──► dashboard + history (SQL
 ```
 riskaware/
   controls/          one file per TCC control  ← the core logic
+                     (sca_checks.py: shared logic for controls judged from CIS benchmark checks)
   wazuh.py           Wazuh API + indexer client, and a demo client with sample data
   assessment.py      runs all controls and computes the score
   web.py             Flask dashboard (login, CSRF protection, history, PDF download)
@@ -85,7 +92,7 @@ python -m riskaware assess --demo --pdf report.pdf   # or run it in the terminal
 |---|---|
 | Concurrent logins (2-2-1-2) | SSH into a Linux agent as the same user from two different machines at the same time |
 | User behaviour (2-11-1-2) | A few failed SSH logins, an SSH login as a non-existent user, `sudo useradd testuser`, `sudo su` |
-| Password / session / hardening (2-2-1-3, 2-3-1-4, 2-3-1-2) | Change local policy (`secpol.msc` on Windows) and re-run. SCA rescans every 12 h by default, or restart the agent |
+| Password / session / hardening / firewall (2-2-1-3, 2-3-1-4, 2-3-1-2, 2-4-1-2) | Change local policy (`secpol.msc` on Windows) and re-run. SCA rescans every 12 h by default, or restart the agent |
 | Network ports (2-4-1-1) | Start a risky service on a test VM, e.g. `sudo apt install telnetd`, and see it flagged |
 | Patching (2-3-1-1) | Shows real CVEs as soon as Vulnerability Detection has scanned the agents; run updates and watch the count drop |
 | 24/7 monitoring (2-12-1-3) | Stop an agent and see the control turn PARTIAL |
@@ -115,3 +122,7 @@ python -m pytest
 RiskAware started as our graduation project at **King Abdulaziz University** (Faculty of Computing and Information Technology, 2024–2025), supervised by **Dr. Emad Al-Bassam**. The team was Mazen Albalawi, Mohammed Samman and Raed Abdelaal.
 
 The first version trained ML models on public datasets (CICIDS2017, leaked-password lists, synthetic login data) and scored uploaded CSV files. **Version 2 is a redesign:** it replaces those models with checks against live Wazuh telemetry, so each result is tied to real evidence from the monitored environment.
+
+## License
+
+[MIT](LICENSE)

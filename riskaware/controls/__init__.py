@@ -1,6 +1,7 @@
 from .asset_inventory import AssetInventory
 from .concurrent_logins import ConcurrentLogins
 from .ddos import DDoSProtection
+from .firewall import FirewallReview
 from .hardening import Hardening
 from .monitoring import ContinuousMonitoring
 from .network_ports import NetworkPorts
@@ -12,5 +13,5 @@ from .user_behavior import UserBehavior
 # Order = order in the report (by TCC control number)
 ALL_CONTROLS = [
     AssetInventory(), ConcurrentLogins(), PasswordPolicy(), Patching(), Hardening(), SessionManagement(),
-    NetworkPorts(), DDoSProtection(), UserBehavior(), ContinuousMonitoring(),
+    NetworkPorts(), FirewallReview(), DDoSProtection(), UserBehavior(), ContinuousMonitoring(),
 ]

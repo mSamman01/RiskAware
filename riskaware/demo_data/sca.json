@@ -103,6 +103,30 @@
    "result": "passed",
    "remediation": "",
    "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26040,
+   "title": "Ensure 'Windows Firewall: Domain: Firewall state' is set to 'On (recommended)'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26041,
+   "title": "Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Windows Defender Firewall\\Public Profile\\Inbound connections to Block (default).",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26042,
+   "title": "Ensure 'Windows Firewall: Public: Logging: Log dropped packets' is set to 'Yes'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Enable logging of dropped packets for the Public profile.",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
   }
  ],
  "002": [
@@ -160,6 +184,30 @@
    "description": "",
    "result": "failed",
    "remediation": "systemctl --now enable auditd",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28530,
+   "title": "Ensure ufw is installed.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28531,
+   "title": "Ensure ufw service is enabled.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Run: ufw enable",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28532,
+   "title": "Ensure ufw default deny firewall policy.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Run: ufw default deny incoming; ufw default deny routed",
    "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
   },
   {
