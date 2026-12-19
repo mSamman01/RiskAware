@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RiskAware{% endblock %} · NCA TCC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.user %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">RiskAware <span>NCA Telework Controls</span></a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('history') }}">History</a>
+      <form method="post" action="{{ url_for('logout') }}" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="link">Log out</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+  {% if demo_mode and session.user %}<div class="banner">Demo mode: results come from bundled sample data, not your Wazuh server.</div>{% endif %}
+  <main>
+    {% for msg in get_flashed_messages() %}<div class="flash">{{ msg }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

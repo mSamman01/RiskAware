@@ -1,0 +1,45 @@
+:root { --navy:#14213d; --ink:#1f2933; --muted:#5b6470; --line:#dde2e8; --bg:#f4f6f9;
+        --pass:#1a7f37; --partial:#b35900; --fail:#c62828; --manual:#5b6470; --error:#6a1b9a; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+a { color:#1d4ed8; }
+main { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+h1 { font-size:24px; margin:0 0 12px; color:var(--navy); }
+h2 { font-size:18px; margin:0 0 8px; color:var(--navy); }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; background:var(--navy); color:#fff; }
+.topbar a { color:#fff; text-decoration:none; margin-left:18px; }
+.brand { font-weight:700; margin-left:0 !important; } .brand span { font-weight:400; opacity:.7; margin-left:6px; font-size:13px; }
+.topbar nav { display:flex; align-items:center; }
+.inline { display:inline; margin-left:18px; }
+button.link { background:none; border:0; color:#fff; cursor:pointer; font:inherit; padding:0; }
+.banner { background:#fff4d6; border-bottom:1px solid #f0d48a; padding:8px 24px; font-size:14px; }
+.flash { background:#fde8e8; border:1px solid #f5b5b5; padding:10px 14px; border-radius:6px; margin-bottom:16px; }
+button, .button { display:inline-block; padding:9px 16px; border-radius:6px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer; text-decoration:none; }
+.primary { background:var(--navy); border-color:var(--navy); color:#fff !important; }
+.page-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.actions { display:flex; gap:8px; }
+.login-card { max-width:380px; margin:12vh auto; background:#fff; padding:32px; border-radius:10px; border:1px solid var(--line); }
+.login-card label { display:block; margin:14px 0 4px; font-size:14px; }
+.login-card input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; margin-top:4px; }
+.login-card button { width:100%; margin-top:20px; }
+.score-row { display:flex; gap:20px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin:12px 0 18px; }
+.score { min-width:150px; text-align:center; padding:12px; border-radius:8px; color:#fff; }
+.score .num { font-size:34px; font-weight:700; line-height:1.1; } .score .label { font-size:13px; }
+.score.good { background:var(--pass); } .score.mid { background:var(--partial); } .score.bad { background:var(--fail); } .score.none { background:var(--manual); }
+.meta div { margin:2px 0; }
+.control { background:#fff; border:1px solid var(--line); border-radius:10px; padding:0 18px; margin-bottom:12px; }
+.control summary { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; list-style:none; }
+.control summary::-webkit-details-marker { display:none; }
+.cid { font-family:ui-monospace, Consolas, monospace; color:var(--muted); min-width:72px; }
+.ctitle { flex:1; font-weight:600; }
+.badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff; }
+.badge.pass { background:var(--pass); } .badge.partial { background:var(--partial); } .badge.fail { background:var(--fail); }
+.badge.manual { background:var(--manual); } .badge.error { background:var(--error); }
+.rec { background:var(--bg); padding:10px 12px; border-radius:6px; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:13px; background:#fff; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:var(--bg); font-weight:600; white-space:nowrap; }
+.ai { background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:10px; padding:16px 18px; margin:12px 0; }
+.empty { background:#fff; border:1px dashed var(--line); border-radius:10px; padding:30px; text-align:center; color:var(--muted); }

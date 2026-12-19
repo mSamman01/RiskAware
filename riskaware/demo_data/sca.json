@@ -1,0 +1,182 @@
+{
+ "001": [
+  {
+   "id": 26000,
+   "title": "Ensure 'Enforce password history' is set to '24 or more password(s)'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Computer Configuration\\Policies\\Windows Settings\\Security Settings\\Account Policies\\Password Policy\\Enforce password history to 24 or more password(s).",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26001,
+   "title": "Ensure 'Maximum password age' is set to '365 or fewer days, but not 0'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26002,
+   "title": "Ensure 'Minimum password age' is set to '1 or more day(s)'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Password Policy\\Minimum password age to 1 or more day(s).",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26003,
+   "title": "Ensure 'Minimum password length' is set to '14 or more character(s)'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Password Policy\\Minimum password length to 14 or more character(s).",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26004,
+   "title": "Ensure 'Password must meet complexity requirements' is set to 'Enabled'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26006,
+   "title": "Ensure 'Store passwords using reversible encryption' is set to 'Disabled'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26007,
+   "title": "Ensure 'Account lockout duration' is set to '15 or more minute(s)'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26008,
+   "title": "Ensure 'Account lockout threshold' is set to '5 or fewer invalid logon attempt(s), but not 0'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Account Lockout Policy\\Account lockout threshold to 5 or fewer invalid logon attempt(s), but not 0.",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26020,
+   "title": "Ensure 'Windows Firewall: Domain: Firewall state' is set to 'On'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26021,
+   "title": "Ensure 'Turn off Autoplay' is set to 'Enabled: All drives'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Enable Turn off Autoplay.",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26030,
+   "title": "Ensure 'Interactive logon: Machine inactivity limit' is set to '900 or fewer second(s), but not 0'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set Security Options\\Interactive logon: Machine inactivity limit to 900 or fewer seconds.",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26031,
+   "title": "Ensure 'Set time limit for active but idle Remote Desktop Services sessions' is set to 'Enabled: 15 minutes or less'.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Enable the idle RDS session time limit (15 minutes or less).",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  },
+  {
+   "id": 26032,
+   "title": "Ensure 'Enable screen saver' is set to 'Enabled'.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0"
+  }
+ ],
+ "002": [
+  {
+   "id": 28500,
+   "title": "Ensure password creation requirements are configured.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28501,
+   "title": "Ensure lockout for failed password attempts is configured.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Configure pam_faillock: deny=5 unlock_time=900 in /etc/security/faillock.conf.",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28502,
+   "title": "Ensure password reuse is limited.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28503,
+   "title": "Ensure password hashing algorithm is up to date with the latest standards.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28504,
+   "title": "Ensure password expiration is 365 days or less.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28510,
+   "title": "Ensure SSH root login is disabled.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28511,
+   "title": "Ensure auditd service is enabled.",
+   "description": "",
+   "result": "failed",
+   "remediation": "systemctl --now enable auditd",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28520,
+   "title": "Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured.",
+   "description": "",
+   "result": "passed",
+   "remediation": "",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  },
+  {
+   "id": 28521,
+   "title": "Ensure default user shell timeout is configured.",
+   "description": "",
+   "result": "failed",
+   "remediation": "Set TMOUT=900 (readonly, exported) in /etc/profile.d/tmout.sh.",
+   "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0"
+  }
+ ]
+}

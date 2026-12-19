@@ -1,0 +1,45 @@
+[
+ {
+  "id": "000",
+  "name": "wazuh-server",
+  "status": "active",
+  "keepalive_minutes_ago": 0,
+  "os": {
+   "name": "Amazon Linux",
+   "platform": "amzn"
+  }
+ },
+ {
+  "id": "001",
+  "name": "LenovoMSamman",
+  "ip": "192.168.56.1",
+  "status": "active",
+  "keepalive_minutes_ago": 1,
+  "os": {
+   "name": "Microsoft Windows 11 Home",
+   "platform": "windows"
+  }
+ },
+ {
+  "id": "002",
+  "name": "aegis-victim",
+  "ip": "192.168.56.30",
+  "status": "active",
+  "keepalive_minutes_ago": 0,
+  "os": {
+   "name": "Ubuntu",
+   "platform": "ubuntu"
+  }
+ },
+ {
+  "id": "003",
+  "name": "hr-laptop-07",
+  "ip": "10.10.5.44",
+  "status": "disconnected",
+  "keepalive_minutes_ago": 340,
+  "os": {
+   "name": "Microsoft Windows 10 Pro",
+   "platform": "windows"
+  }
+ }
+]

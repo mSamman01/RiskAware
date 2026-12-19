@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Assessment #{{ a.id }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Assessment #{{ a.id }}</h1>
+  <div class="actions">
+    {% if ai_enabled and not a.ai_summary %}
+    <form method="post" action="{{ url_for('make_ai_summary', assessment_id=a.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button>Generate AI summary</button>
+    </form>
+    {% endif %}
+    <a class="button primary" href="{{ url_for('report', assessment_id=a.id) }}">Download PDF</a>
+  </div>
+</div>
+{% if a.ai_summary %}<section class="ai"><h2>Executive summary <span class="muted small">(AI-generated)</span></h2>{% for p in a.ai_summary.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</section>{% endif %}
+{% include "_results.html" %}
+{% endblock %}

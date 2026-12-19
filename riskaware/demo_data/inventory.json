@@ -1,0 +1,145 @@
+{
+ "001": {
+  "os": {
+   "os": {
+    "name": "Microsoft Windows 11 Home",
+    "version": "10.0.26100"
+   },
+   "hostname": "LenovoMSamman"
+  },
+  "hardware": {
+   "cpu": {
+    "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cores": 16
+   },
+   "ram": {
+    "total": 16384000
+   }
+  },
+  "packages": 214,
+  "scan_days_ago": 0,
+  "ports": [
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 135
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "svchost.exe"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 445
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "System"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 3389
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "svchost.exe"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 5040
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "svchost.exe"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 7680
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "svchost.exe"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 49664
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "lsass.exe"
+   },
+   {
+    "local": {
+     "ip": "127.0.0.1",
+     "port": 5432
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "postgres.exe"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 137
+    },
+    "protocol": "udp",
+    "state": "",
+    "process": "System"
+   }
+  ]
+ },
+ "002": {
+  "os": {
+   "os": {
+    "name": "Ubuntu",
+    "version": "24.04.5 LTS (Noble Numbat)"
+   },
+   "hostname": "aegis-victim"
+  },
+  "hardware": {
+   "cpu": {
+    "name": "Intel(R) Core(TM) i7-13620H",
+    "cores": 2
+   },
+   "ram": {
+    "total": 4015000
+   }
+  },
+  "packages": 712,
+  "scan_days_ago": 0,
+  "ports": [
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 22
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "sshd"
+   },
+   {
+    "local": {
+     "ip": "0.0.0.0",
+     "port": 23
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "inetd"
+   },
+   {
+    "local": {
+     "ip": "127.0.0.53",
+     "port": 53
+    },
+    "protocol": "tcp",
+    "state": "listening",
+    "process": "systemd-resolve"
+   }
+  ]
+ }
+}

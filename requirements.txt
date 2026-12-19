@@ -1,0 +1,6 @@
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+reportlab>=4.0
+tzdata>=2024.1   # time zones on Windows
+openai>=1.40     # only needed for the optional AI summary

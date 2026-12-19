@@ -1,0 +1,26 @@
+{
+ "001": [
+  {
+   "policy_id": "cis_win11_enterprise",
+   "name": "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0",
+   "pass": 187,
+   "fail": 201,
+   "invalid": 12,
+   "total_checks": 400,
+   "score": 48,
+   "days_ago": 0
+  }
+ ],
+ "002": [
+  {
+   "policy_id": "cis_ubuntu24-04",
+   "name": "CIS Ubuntu Linux 22.04 LTS Benchmark v2.0.0",
+   "pass": 142,
+   "fail": 96,
+   "invalid": 10,
+   "total_checks": 248,
+   "score": 59,
+   "days_ago": 0
+  }
+ ]
+}

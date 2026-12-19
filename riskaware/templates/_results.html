@@ -1,0 +1,30 @@
+{# Shared: score + control cards for one assessment `a` #}
+<section class="score-row">
+  <div class="score {{ 'none' if a.score is none else ('good' if a.score >= 90 else 'mid' if a.score >= 60 else 'bad') }}">
+    <div class="num">{{ '%.0f'|format(a.score) ~ '%' if a.score is not none else 'n/a' }}</div>
+    <div class="label">{{ a.score_label }}</div>
+  </div>
+  <div class="meta">
+    <div><b>Run:</b> {{ a.created_at }}</div>
+    <div><b>Source:</b> {{ a.source }}</div>
+    <div><b>Period:</b> last {{ a.lookback_hours }} hours</div>
+    <div class="muted small">PASS = 1, PARTIAL = 0.5, FAIL = 0. MANUAL controls need auditor evidence and are not scored.</div>
+  </div>
+</section>
+{% for r in a.results %}
+<details class="control" {% if r.status in ('FAIL', 'PARTIAL', 'ERROR') %}open{% endif %}>
+  <summary>
+    <span class="cid">{{ r.control_id }}</span>
+    <span class="ctitle">{{ r.title }}</span>
+    <span class="badge {{ r.status|lower }}">{{ r.status }}</span>
+  </summary>
+  <p>{{ r.summary }}</p>
+  {% if r.evidence %}
+  <div class="table-wrap"><table>
+    <thead><tr>{% for k in r.evidence[0].keys() %}<th>{{ k|label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for e in r.evidence %}<tr>{% for v in e.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  {% if r.recommendation %}<p class="rec"><b>Recommendation:</b> {{ r.recommendation }}</p>{% endif %}
+</details>
+{% endfor %}

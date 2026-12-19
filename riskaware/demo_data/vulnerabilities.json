@@ -1,0 +1,114 @@
+[
+ {
+  "agent": {
+   "name": "LenovoMSamman"
+  },
+  "package": {
+   "name": "Microsoft Windows 11",
+   "version": "10.0.26100"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-21298",
+   "severity": "Critical"
+  },
+  "published_days_ago": 340
+ },
+ {
+  "agent": {
+   "name": "LenovoMSamman"
+  },
+  "package": {
+   "name": "Microsoft Windows 11",
+   "version": "10.0.26100"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-24983",
+   "severity": "High"
+  },
+  "published_days_ago": 280
+ },
+ {
+  "agent": {
+   "name": "LenovoMSamman"
+  },
+  "package": {
+   "name": "Microsoft Windows 11",
+   "version": "10.0.26100"
+  },
+  "vulnerability": {
+   "id": "CVE-2026-20811",
+   "severity": "High"
+  },
+  "published_days_ago": 20
+ },
+ {
+  "agent": {
+   "name": "LenovoMSamman"
+  },
+  "package": {
+   "name": "Google Chrome",
+   "version": "137.0.7151.68"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-6554",
+   "severity": "High"
+  },
+  "published_days_ago": 170
+ },
+ {
+  "agent": {
+   "name": "LenovoMSamman"
+  },
+  "package": {
+   "name": "Microsoft Edge",
+   "version": "135.0.3179.85"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-30397",
+   "severity": "Medium"
+  },
+  "published_days_ago": 210
+ },
+ {
+  "agent": {
+   "name": "aegis-victim"
+  },
+  "package": {
+   "name": "sudo",
+   "version": "1.9.15p5-3ubuntu5"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-32463",
+   "severity": "Critical"
+  },
+  "published_days_ago": 180
+ },
+ {
+  "agent": {
+   "name": "aegis-victim"
+  },
+  "package": {
+   "name": "openssh-server",
+   "version": "1:9.6p1-3ubuntu13.5"
+  },
+  "vulnerability": {
+   "id": "CVE-2025-26465",
+   "severity": "Medium"
+  },
+  "published_days_ago": 300
+ },
+ {
+  "agent": {
+   "name": "aegis-victim"
+  },
+  "package": {
+   "name": "libxml2",
+   "version": "2.9.14+dfsg-1.3ubuntu3"
+  },
+  "vulnerability": {
+   "id": "CVE-2026-1001",
+   "severity": "Low"
+  },
+  "published_days_ago": 15
+ }
+]

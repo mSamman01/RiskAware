@@ -1,0 +1,21 @@
+# secrets and local data - never commit these
+.env
+*.db
+*.pdf
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local lab helper scripts and their output
+lab/

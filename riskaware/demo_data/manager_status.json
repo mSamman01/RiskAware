@@ -1,0 +1,19 @@
+{
+ "wazuh-agentlessd": "stopped",
+ "wazuh-analysisd": "running",
+ "wazuh-authd": "running",
+ "wazuh-csyslogd": "stopped",
+ "wazuh-dbd": "stopped",
+ "wazuh-monitord": "running",
+ "wazuh-execd": "running",
+ "wazuh-integratord": "running",
+ "wazuh-logcollector": "running",
+ "wazuh-maild": "stopped",
+ "wazuh-remoted": "running",
+ "wazuh-reportd": "stopped",
+ "wazuh-syscheckd": "running",
+ "wazuh-clusterd": "stopped",
+ "wazuh-modulesd": "running",
+ "wazuh-db": "running",
+ "wazuh-apid": "running"
+}

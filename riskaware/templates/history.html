@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h1>Assessment history</h1>
+{% if rows %}
+<div class="table-wrap"><table>
+  {% set ns = namespace(ids=[]) %}
+  {% for r in rows %}{% for cid in r.statuses.keys() %}{% if cid not in ns.ids %}{% set ns.ids = ns.ids + [cid] %}{% endif %}{% endfor %}{% endfor %}
+  <thead><tr><th>#</th><th>Date</th><th>Source</th><th>Score</th>
+    {% for cid in ns.ids %}<th>{{ cid }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="{{ url_for('assessment', assessment_id=r.id) }}">{{ r.id }}</a></td>
+      <td>{{ r.created_at }}</td><td>{{ r.source }}</td>
+      <td>{{ '%.0f'|format(r.score) ~ '%' if r.score is not none else 'n/a' }}</td>
+      {% for cid in ns.ids %}{% set s = r.statuses.get(cid) %}<td>{% if s %}<span class="badge {{ s|lower }}">{{ s }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>{% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<div class="empty">No assessments yet.</div>{% endif %}
+{% endblock %}
