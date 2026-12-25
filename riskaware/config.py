@@ -50,6 +50,7 @@ class Settings:
 
     # True, False, or a path to Wazuh's root-ca.pem
     verify_ssl: object = False
+    api_timeout: int = 90  # seconds per request; Wazuh is slow while agents are rescanning
 
     # Assessment tuning
     lookback_hours: int = 24
@@ -93,6 +94,7 @@ def load_settings() -> Settings:
         indexer_user=os.getenv("WAZUH_INDEXER_USER", defaults.indexer_user),
         indexer_password=os.getenv("WAZUH_INDEXER_PASSWORD", ""),
         verify_ssl=verify_ssl,
+        api_timeout=_int("API_TIMEOUT", defaults.api_timeout),
         lookback_hours=_int("LOOKBACK_HOURS", defaults.lookback_hours),
         concurrent_window_minutes=_int("CONCURRENT_WINDOW_MINUTES", defaults.concurrent_window_minutes),
         business_hours_start=_int("BUSINESS_HOURS_START", defaults.business_hours_start),

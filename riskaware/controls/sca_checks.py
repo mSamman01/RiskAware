@@ -17,13 +17,19 @@ class ScaKeywordControl(Control):
         title = (check.get("title") or "").lower()
         return any(k in title for k in self.keywords) and not any(x in title for x in self.exclude)
 
+    def select(self, checks):
+        """Hook for subclasses to narrow one agent's matching checks further."""
+        return checks
+
     def run(self, client, settings):
+        active, missing = self.endpoints(client)
+        return self.not_assessed(self._evaluate(client, active), missing)
+
+    def _evaluate(self, client, agents):
         passed = failed = 0
         failures, agents_with_data = [], 0
-        for agent in client.agents():
-            if agent["id"] == "000" or agent.get("status") != "active":
-                continue
-            checks = [c for c in client.sca_checks(agent["id"]) if self.matches(c)]
+        for agent in agents:
+            checks = self.select([c for c in client.sca_checks(agent["id"]) if self.matches(c)])
             agents_with_data += bool(checks)
             for c in checks:
                 if c.get("result") == "passed":

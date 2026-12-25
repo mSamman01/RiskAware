@@ -72,7 +72,7 @@ Open `.env`, set `ADMIN_PASSWORD`, then:
 
 ```bash
 python -m riskaware web          # dashboard at http://127.0.0.1:5000
-python -m riskaware assess --demo --pdf report.pdf   # or run it in the terminal
+python -m riskaware assess --demo --pdf report.pdf   # or run it in the terminal (also saved to History)
 ```
 
 ## Connecting to your Wazuh server
@@ -96,6 +96,27 @@ python -m riskaware assess --demo --pdf report.pdf   # or run it in the terminal
 | Network ports (2-4-1-1) | Start a risky service on a test VM, e.g. `sudo apt install telnetd`, and see it flagged |
 | Patching (2-3-1-1) | Shows real CVEs as soon as Vulnerability Detection has scanned the agents; run updates and watch the count drop |
 | 24/7 monitoring (2-12-1-3) | Stop an agent and see the control turn PARTIAL |
+
+## Before and after in a real lab
+
+I tested RiskAware on my home lab: a Wazuh 4.14 server in VirtualBox, with a Windows 11 laptop and an Ubuntu 24.04 VM as agents. After the first assessment, I fixed some findings and ran it again:
+
+- **Windows:** firewall logging on all profiles, 15-minute idle lock and RDP session timeouts, account lockout and password-length rules, SMB sharing and NetBIOS turned off.
+- **Ubuntu:** ufw firewall on, SSH and shell idle timeouts, sudo re-authentication timeout, stronger password rules.
+
+![History page: before and after](docs/lab-before-after.png)
+
+| Control | Before | After | Why it changed |
+|---|---|---|---|
+| 2-3-1-4 Session management | FAIL (5 of 15 checks) | PARTIAL (13 of 15) | Idle lock, RDP, SSH and shell timeouts |
+| 2-4-1-2 Firewall review | FAIL | PARTIAL (24 of 29) | Logging on every Windows profile; ufw enabled with default-deny inbound |
+| 2-2-1-3 Passwords | FAIL (28% of checks) | FAIL (44%) | Lockout, length and history rules; the rest are enterprise Group Policy settings |
+| 2-3-1-2 Hardening | PARTIAL (CIS 26% / 47%) | PARTIAL (CIS 31% / 55%) | Overall CIS scores for Windows / Ubuntu |
+| 2-4-1-1 Ports | FAIL (135, 139, 445) | FAIL (135, 445) | NetBIOS closed; SMB fully closes after a reboot; RPC 135 is required by Windows, so it needs a documented exception (`ALLOWED_PORTS`) |
+| 2-2-1-2, 2-11-1-2 | PARTIAL, FAIL | PASS, PARTIAL | Login activity was available to analyse; RiskAware also flagged the hardening script's own `useradd` and `sudo` |
+| **Score** | **25%** | **45%** | |
+
+Unchanged, as expected: patching (2-3-1-1, no updates were installed in this round) and 24/7 monitoring (2-12-1-3, the lab VM does not run around the clock).
 
 ## Tests
 

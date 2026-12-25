@@ -8,6 +8,7 @@ import argparse
 import json
 import sys
 
+from . import storage
 from .assessment import run_assessment
 from .config import load_settings
 from .report import build_pdf
@@ -32,8 +33,10 @@ def cmd_check(settings):
         return 1
 
 
-def cmd_assess(settings, pdf, as_json):
+def cmd_assess(settings, pdf, as_json, save=True):
     result = run_assessment(get_client(settings), settings)
+    if save:
+        result["id"] = storage.save(settings.db_path, result)
     if as_json:
         print(json.dumps(result, indent=2))
     else:
@@ -43,6 +46,8 @@ def cmd_assess(settings, pdf, as_json):
             print(f"  {'':<10} {r['summary']}\n")
         score = f"{result['score']}%" if result["score"] is not None else "n/a"
         print(f"  Score: {score} ({result['score_label']})")
+        if save:
+            print(f"  Saved as assessment #{result['id']} (see the History page)")
     if pdf:
         with open(pdf, "wb") as f:
             f.write(build_pdf(result))
@@ -59,6 +64,7 @@ def main(argv=None):
     assess.add_argument("--pdf", help="also write a PDF report to this path")
     assess.add_argument("--json", action="store_true", help="print raw JSON")
     assess.add_argument("--demo", action="store_true", help="use the bundled demo data")
+    assess.add_argument("--no-save", action="store_true", help="do not add this run to the history")
     sub.add_parser("check", help="test the connection to Wazuh")
     args = parser.parse_args(argv)
 
@@ -72,7 +78,7 @@ def main(argv=None):
         return 0
     if args.command == "check":
         return cmd_check(settings)
-    return cmd_assess(settings, args.pdf, args.json)
+    return cmd_assess(settings, args.pdf, args.json, save=not args.no_save)
 
 
 if __name__ == "__main__":

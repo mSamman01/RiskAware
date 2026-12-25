@@ -38,6 +38,23 @@ class Control:
         return ControlResult(self.control_id, self.title, status, summary,
                              evidence or [], recommendation, automated)
 
+    @staticmethod
+    def endpoints(client):
+        """(active agents, agents not reporting), excluding the Wazuh manager itself (000)."""
+        agents = [a for a in client.agents() if a["id"] != "000"]
+        return ([a for a in agents if a.get("status") == "active"],
+                [a for a in agents if a.get("status") != "active"])
+
+    @staticmethod
+    def not_assessed(result, missing):
+        """A control can't PASS for endpoints it could not see: cap at PARTIAL and say which."""
+        if missing:
+            names = ", ".join(f"{a['name']} ({a.get('status', 'unknown')})" for a in missing)
+            result.summary += f" Not assessed: {names}."
+            if result.status == PASS:
+                result.status = PARTIAL
+        return result
+
 
 # ---------- login events (used by 2-2-1-2 and 2-11-1-2) ----------
 

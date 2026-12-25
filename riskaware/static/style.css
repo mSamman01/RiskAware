@@ -43,3 +43,7 @@ th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line);
 th { background:var(--bg); font-weight:600; white-space:nowrap; }
 .ai { background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:10px; padding:16px 18px; margin:12px 0; }
 .empty { background:#fff; border:1px dashed var(--line); border-radius:10px; padding:30px; text-align:center; color:var(--muted); }
+/* History: one row per run, one column per control */
+main:has(table.history) { max-width:1500px; }
+table.history th, table.history td { white-space:nowrap; padding:7px 8px; }
+table.history .badge { font-size:11px; padding:2px 7px; }

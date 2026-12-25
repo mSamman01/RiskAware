@@ -17,11 +17,13 @@ class Hardening(Control):
     requirement = "Review telework systems' configurations and hardening at least once every year."
 
     def run(self, client, settings):
+        active, missing = self.endpoints(client)
+        return self.not_assessed(self._run(client, settings, active), missing)
+
+    def _run(self, client, settings, active):
         now = datetime.now(timezone.utc)
         evidence, stale, weak, agents = [], 0, 0, 0
-        for agent in client.agents():
-            if agent["id"] == "000" or agent.get("status") != "active":
-                continue
+        for agent in active:
             agents += 1
             policies = client.sca_policies(agent["id"])
             if not policies:

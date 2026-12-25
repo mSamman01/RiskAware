@@ -35,10 +35,12 @@ class NetworkPorts(Control):
     requirement = "Restrict network services, protocols and ports used for remote access; open them only based on need."
 
     def run(self, client, settings):
+        active, missing = self.endpoints(client)
+        return self.not_assessed(self._run(client, settings, active), missing)
+
+    def _run(self, client, settings, active):
         evidence, agents_with_data, total_open = [], 0, 0
-        for agent in client.agents():
-            if agent["id"] == "000" or agent.get("status") != "active":
-                continue
+        for agent in active:
             ports = exposed_ports(client.inventory(agent["id"]).get("ports", []))
             if not ports:
                 continue

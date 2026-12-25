@@ -100,12 +100,6 @@ def test_exposed_ports_skip_loopback_udp_and_closed():
     assert set(exposed_ports(ports)) == {445, 3389}
 
 
-def test_allowed_ports_are_not_flagged(demo_assessment):
-    from riskaware.controls.network_ports import NetworkPorts
-    result = NetworkPorts().run(DemoClient(), Settings(demo_mode=True, allowed_ports=[135, 445, 3389, 23]))
-    assert result.status == "PASS"
-
-
 def test_patching_flags_only_old_serious_cves():
     from riskaware.controls.patching import overdue
     now = datetime(2026, 6, 1, tzinfo=timezone.utc)
@@ -163,3 +157,78 @@ def test_firewall_control_uses_firewall_checks_only():
     assert c.matches({"title": "Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)'."})
     assert c.matches({"title": "Ensure ufw default deny firewall policy."})
     assert not c.matches({"title": "Ensure 'Minimum password length' is set to '14'."})
+
+
+def test_timed_out_request_is_retried_once():
+    import requests
+    from riskaware.wazuh import _with_retry
+    calls = []
+
+    def flaky():
+        calls.append(1)
+        if len(calls) == 1:
+            raise requests.exceptions.ReadTimeout()
+        return "ok"
+    assert _with_retry(flaky) == "ok" and len(calls) == 2
+
+
+class _FakeResponse:
+    def __init__(self, status, payload=None, text=""):
+        self.status_code, self._payload, self.text = status, payload, text
+
+    def json(self):
+        return self._payload
+
+
+def _live_client(monkeypatch, responses):
+    """WazuhClient whose HTTP GETs return the given responses in order (login skipped)."""
+    import riskaware.wazuh as wz
+    monkeypatch.setattr(wz.time, "sleep", lambda s: None)
+    client = wz.WazuhClient(Settings(demo_mode=False))
+    client._token = "t"
+    calls = []
+
+    def fake_get(url, **kw):
+        calls.append(url)
+        return responses.pop(0)
+    client.http.get = fake_get
+    return client, calls
+
+
+def test_live_client_fetches_each_dataset_once(monkeypatch):
+    items = {"data": {"affected_items": [{"id": "001", "name": "pc", "status": "active"}]}}
+    client, calls = _live_client(monkeypatch, [_FakeResponse(200, items)])
+    for _ in range(5):  # several controls ask for the agent list
+        assert client.agents()[0]["name"] == "pc"
+    assert len(calls) == 1
+
+
+def test_live_client_retries_wazuh_internal_timeout(monkeypatch):
+    busy = _FakeResponse(500, text='{"title": "Wazuh Internal Error", "detail": "Timeout executing API request"}')
+    ok = _FakeResponse(200, {"data": {"affected_items": [{"policy_id": "cis", "score": 50}]}})
+    client, calls = _live_client(monkeypatch, [busy, busy, ok])
+    assert client.sca_policies("001")[0]["score"] == 50
+    assert len(calls) == 3
+
+
+def test_controls_do_not_pass_when_an_agent_is_missing():
+    from riskaware.controls.network_ports import NetworkPorts
+    # demo agent 003 is disconnected; with every risky port approved the result would otherwise be PASS
+    r = NetworkPorts().run(DemoClient(), Settings(demo_mode=True, allowed_ports=[135, 445, 3389, 23]))
+    assert r.status == "PARTIAL" and "hr-laptop-07" in r.summary
+
+
+def test_firewall_judges_only_the_linux_firewall_tool_in_use():
+    from riskaware.controls.firewall import FirewallReview
+    checks = [
+        {"title": "Ensure ufw service is enabled.", "result": "passed"},
+        {"title": "Ensure ufw default deny firewall policy.", "result": "failed"},
+        {"title": "Ensure ufw is uninstalled or disabled with nftables.", "result": "failed"},
+        {"title": "Ensure nftables base chains exist.", "result": "failed"},
+        {"title": "Ensure ufw is not in use with iptables.", "result": "failed"},
+        {"title": "Ensure iptables default deny firewall policy.", "result": "failed"},
+        {"title": "Ensure a single firewall configuration utility is in use.", "result": "passed"},
+    ]
+    kept = {c["title"] for c in FirewallReview().select(checks)}
+    assert kept == {"Ensure ufw service is enabled.", "Ensure ufw default deny firewall policy.",
+                    "Ensure a single firewall configuration utility is in use."}

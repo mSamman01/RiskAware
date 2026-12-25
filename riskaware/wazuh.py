@@ -13,6 +13,7 @@ which one they are talking to:
     vulnerabilities()        -> open CVEs from Vulnerability Detection, or None if it is not enabled
 """
 import json
+import time
 import warnings
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,6 +27,14 @@ VULN_INDEX = "wazuh-states-vulnerabilities-*"
 
 class WazuhError(Exception):
     pass
+
+
+def _with_retry(send):
+    """Wazuh can be slow right after agents restart (rescans); retry a timed-out request once."""
+    try:
+        return send()
+    except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+        return send()
 
 
 def parse_timestamp(value: str) -> datetime:
@@ -57,6 +66,7 @@ class WazuhClient:
         self.http = requests.Session()
         self.http.verify = settings.verify_ssl
         self._token = None
+        self._cache = {}
         if settings.verify_ssl is False:
             # Lab installs use self-signed certificates. Point WAZUH_VERIFY_SSL
             # at root-ca.pem to turn verification on.
@@ -76,12 +86,18 @@ class WazuhClient:
     def _api_get(self, path, params=None, retry=True):
         if not self._token:
             self._login()
-        r = self.http.get(
-            f"{self.s.wazuh_api_url}{path}",
-            headers={"Authorization": f"Bearer {self._token}"},
-            params=params,
-            timeout=30,
-        )
+        for attempt in range(3):
+            r = _with_retry(lambda: self.http.get(
+                f"{self.s.wazuh_api_url}{path}",
+                headers={"Authorization": f"Bearer {self._token}"},
+                params=params,
+                timeout=self.s.api_timeout,
+            ))
+            # Busy manager (e.g. right after agents restart): Wazuh answers 500 "Timeout executing API request"
+            if r.status_code == 500 and "Timeout" in r.text and attempt < 2:
+                time.sleep(10)
+                continue
+            break
         if r.status_code == 401 and retry:  # token expired (15 min default)
             self._token = None
             return self._api_get(path, params, retry=False)
@@ -89,26 +105,44 @@ class WazuhClient:
             raise WazuhError(f"GET {path} failed (HTTP {r.status_code}): {r.text[:200]}")
         return r.json()["data"]
 
+    def _cached(self, key, fetch):
+        """Several controls need the same data; fetch it once per assessment."""
+        if key not in self._cache:
+            self._cache[key] = fetch()
+        return self._cache[key]
+
     def agents(self):
+        return self._cached("agents", self._agents)
+
+    def sca_checks(self, agent_id):
+        return self._cached(("sca_checks", agent_id), lambda: self._sca_checks(agent_id))
+
+    def sca_policies(self, agent_id):
+        return self._cached(("sca_policies", agent_id), lambda: self._api_get(f"/sca/{agent_id}")["affected_items"])
+
+    def inventory(self, agent_id):
+        return self._cached(("inventory", agent_id), lambda: self._inventory(agent_id))
+
+    def vulnerabilities(self):
+        return self._cached("vulnerabilities", self._vulnerabilities)
+
+    def _agents(self):
         data = self._api_get("/agents", {"limit": 500, "select": "id,name,ip,status,lastKeepAlive,os.name,os.version,os.platform"})
         return data["affected_items"]
 
     def manager_status(self):
         return self._api_get("/manager/status")["affected_items"][0]
 
-    def sca_checks(self, agent_id):
+    def _sca_checks(self, agent_id):
         checks = []
-        for policy in self._api_get(f"/sca/{agent_id}")["affected_items"]:
+        for policy in self.sca_policies(agent_id):
             data = self._api_get(f"/sca/{agent_id}/checks/{policy['policy_id']}", {"limit": 1000})
             for check in data["affected_items"]:
                 check["policy"] = policy.get("name", policy["policy_id"])
                 checks.append(check)
         return checks
 
-    def sca_policies(self, agent_id):
-        return self._api_get(f"/sca/{agent_id}")["affected_items"]
-
-    def inventory(self, agent_id):
+    def _inventory(self, agent_id):
         def first(kind):
             items = self._api_get(f"/syscollector/{agent_id}/{kind}")["affected_items"]
             return items[0] if items else {}
@@ -118,12 +152,12 @@ class WazuhClient:
 
     # ---------- indexer ----------
     def _search(self, body, index=ALERTS_INDEX):
-        r = self.http.post(
+        r = _with_retry(lambda: self.http.post(
             f"{self.s.indexer_url}/{index}/_search",
             auth=(self.s.indexer_user, self.s.indexer_password),
             json=body,
-            timeout=60,
-        )
+            timeout=self.s.api_timeout,
+        ))
         if r.status_code != 200:
             raise WazuhError(f"Indexer search failed (HTTP {r.status_code}): {r.text[:200]}")
         return r.json()
@@ -155,7 +189,7 @@ class WazuhClient:
         buckets = self._search(body)["aggregations"]["per_hour"]["buckets"]
         return [b["doc_count"] for b in buckets][-hours:]
 
-    def vulnerabilities(self):
+    def _vulnerabilities(self):
         r = self.http.get(f"{self.s.indexer_url}/_cat/indices/{VULN_INDEX}", params={"format": "json"},
                           auth=(self.s.indexer_user, self.s.indexer_password), timeout=30)
         if r.status_code != 200 or not r.json():
